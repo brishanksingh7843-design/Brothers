@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Brothers Chat</title>
+    <style>
+      body{
+        margin-bottom:9000px;
+        padding-top:80px;
+        background-color:lightcyan;
+      }
+      .header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:70px;
+      background-color: green;
+      display:flex;
+      align-items:center;
+      gap:20px;
+      z-index:1000;
+      }
+      .acc{
+        height:60px;
+        background-color:white;
+        width:60px;
+        margin-left:13px;
+        border-radius:30px;
+        display:inline-block;
+      }
+      .accphoto{
+        height:60px;
+        width:60px;
+        border-radius:30px;
+        object-fit:cover;
+      }
+      .accname{
+        display:inline;
+        color:white;
+        font-weight:300;
+      }
+      .subtext{
+        font-size:10px;
+      }
+      img{
+        height:60px;
+        width:60px;
+        display:inline;
+        object-fit:cover;
+      }
+      .video-call, .voice-call, .setting{
+        display:inline-block;
+        margin-left:20px
+      }
+      .video-call:hover, .voice-call:hover, .setting:hover{
+        opacity:75%;
+      }
+      .video-call{
+        margin-left:48%;
+      }
+      .v{
+        height:40px;
+        object-fit:contain;
+      }
+      h1{
+        text-align:center;
+        margin-bottom:30px;
+      }
+      h1:hover{
+        text-decoration:underline;
+      }
+      .starting{
+        padding:15px;
+        margin-top:20px;
+        background-color:lightpink;
+        display:inline-block;
+        max-width:700px;
+        width:auto;
+        min-height:50px;
+        border-radius:30px;
+        word-wrap:break-word;
+        cursor:pointer;
+      }
+      .text-input{
+        padding-left:10px;
+        padding-right:10px;
+        position:fixed;
+        bottom:1.5px;
+        left:1px;
+        right:1px;
+        height:35px;
+        font-size:18px;
+        border:1.5px solid;
+        border-radius:5px;
+      }
+      .person-name{
+        position:fixed;
+        top:0;
+        z-index:1001;
+        left:30%;
+        right:30%;
+        color:white;
+        text-decoration:underline;
+        transition: all 1s;
+      }
+      .person-name:hover{
+        color:cyan;
+        text-decoration:none;
+      }
+    </style>
+    <body>
+      <h1 class="person-name">Don't Know</h1>      
+      <div class="header">
+        <div class="acc"><a href="https://brishanksingh7843-design.github.io/RockPaper/" target="_blank"><img class="accphoto"  src="pexels-shojol-15306503.jpg" alt="account photo"></a></div>
+        <h2 class="accname">Asmit Bhai & Brishank<br><em class="subtext">online & offline</em></h2>
+          <div class="video-call"><a href="not_made.html"><img src="video-icon.png" alt="video call"></a></div>
+          <div class="voice-call"><a href="not_made.html"><img class="v" src="voice-logo.png" alt="voice call"></a></div>
+          <div class="setting"><a href="not_made.html"><img src="setting-icon.png" alt="setting"></a></div>
+      </div>
+      <h1>Welcome!</h1>
+
+
+      <div id="chat-area">
+  <div class="starting">
+    <div class="chat-text-name"><h2 style="color:white;"><em>Brishank :-</em></h2></div>
+    <h2 class="chat-text">Hello Bro How are You!</h2>
+  </div>
+</div>
+      <div></div>
+
+
+      <input class="text-input" placeholder="Text Here..." oninput="person_check();" onkeydown="checkEnter(event)">
+    </body>
+    <script>
+function person_check(){
+  let inp = document.querySelector('.text-input');
+  if(inp.value==='@asmit'){
+    document.querySelector('.person-name').innerText='Asmit';
+    inp.value='';
+  } else if(inp.value==='@unknown'){
+    document.querySelector('.person-name').innerText='Unknown';
+    inp.value='';
+  } else if(inp.value==='@brishank'){
+    document.querySelector('.person-name').innerText='Brishank';
+    inp.value='';
+  } else if(inp.value === '!deletechat3647'){
+    if(confirm("Are you sure you want to delete the chat?")){
+      localStorage.removeItem('chatData');
+      location.reload();                    
+    } else {
+      inp.value='';
+    }
+  }
+}
+
+function saveChat(){
+  localStorage.setItem("chatData", document.querySelector("#chat-area").innerHTML);
+}
+
+function checkEnter(e){
+  if(e.key==="Enter"){
+    let name = document.querySelector('.person-name');
+    let input = document.querySelector('.text-input');
+    if(name.innerText ==='Asmit' || name.innerText ==='Brishank' || name.innerText ==='Unknown'){
+      document.querySelector("#chat-area").insertAdjacentHTML("beforeend",
+        `<div class="starting">
+          <div class="chat-text-name"><h2 style="color:white;"><em>${name.innerText} :-</em></h2></div>
+          <h2 class="chat-text">${input.value}</h2>
+        </div><div></div>`
+      );
+      input.value='';
+      saveChat(); 
+    } else {
+      alert('Please Login First');
+    }
+  }
+}
+
+window.onload = function(){
+  if(localStorage.getItem('chatData')){
+    document.querySelector("#chat-area").innerHTML = localStorage.getItem("chatData");
+  }
+  document.querySelector(".text-input").setAttribute("oninput","person_check()");
+  document.querySelector('.text-input').setAttribute("onkeydown","checkEnter(event)");
+}
+</script>
+    </html>
